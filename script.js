@@ -178,8 +178,8 @@
         hp: accessForm.company_website.value
       });
       cardBody.innerHTML = `
-        <h2 id="access-title">Děkujeme</h2>
-        <p class="a-thanks">Žádost o přístup jsme přijali. Posoudíme ji a ozveme se vám na uvedený telefon nebo e-mail.</p>
+        <h2 id="access-title">Děkujeme za Vaši žádost.</h2>
+        <p class="a-thanks">Nejpozději do dvou pracovních dnů se s Vámi telefonicky spojíme, společně ji projdeme a následně rozhodneme o schválení Vašeho vstupu do Select Clubu.</p>
         <button type="button" class="a-submit a-done" data-close-card>Zavřít</button>`;
       cardBody.querySelector('.a-done').focus();
     } catch (err) {
