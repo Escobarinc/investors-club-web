@@ -910,3 +910,7 @@ body:not(.is-member) .site-wrap footer.site-footer.f-footer { border-top-color: 
 
 /* Nadpisy (Plus Jakarta): méně stažené proložení a širší mezery mezi slovy – „Děkujeme za Vaši žádost.“ nebyl slepený */
 html[data-pismo] .access-card h2, html[data-pismo] .dialog-panel h2, html[data-pismo] .q-title { letter-spacing: -0.012em; word-spacing: 0.08em; }
+
+/* Přihlášení: odkaz Zapomenuté heslo */
+.login-forgot { margin: 4px 0 0; font-size: 13px; }
+.login-forgot a { color: #dfe5ec; text-decoration: underline; text-underline-offset: 3px; }

@@ -2,35 +2,41 @@
 (() => {
   'use strict';
 
-  const { blocks, STORE } = window.IC_PROFILE;
+  const { blocks } = window.IC_PROFILE;
+  const Auth = window.ClubAuth;
   const card = document.getElementById('q-card');
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const arrow = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg>';
-
-  let isMember = false;
-  let data = null;
-  try {
-    isMember = localStorage.getItem('ic-member') === '1';
-    data = JSON.parse(localStorage.getItem(STORE) || 'null');
-  } catch (e) { /* storage blocked */ }
-
-  const answers = (data && data.answers) || {};
-  const all = blocks.flatMap((b) => b.questions);
-  const answered = all.filter((q) => (answers[q.id] || []).length).length;
 
   function render(html) {
     card.innerHTML = html;
     card.classList.add('is-in');
   }
 
-  if (!isMember) {
+  (async () => {
+  let me = null;
+  try { me = await Auth.me(); } catch (e) { me = null; }
+  if (!me) {
     render(`
       <p class="q-eyebrow">Investiční klub od 1 mil. Kč</p>
       <h1 class="q-title">Profil je dostupný členům klubu.</h1>
       <p class="q-text">Pro zobrazení investičního profilu se nejprve přihlaste do klubu.</p>
-      <div class="q-nav"><a class="cta q-next" href="index.html">Přejít na přihlášení ${arrow}</a></div>`);
+      <div class="q-nav"><a class="cta q-next" href="index.html#login">Přejít na přihlášení ${arrow}</a></div>`);
     return;
   }
+
+  let data = null;
+  try { data = await Auth.getProfile(); } catch (e) {
+    render(`
+      <p class="q-eyebrow">Můj investiční profil</p>
+      <h1 class="q-title">Profil se nepodařilo načíst.</h1>
+      <p class="q-text">Zkuste to prosím za chvíli znovu nebo napište na ${esc(Auth.config.EMAIL)}.</p>
+      <div class="q-nav"><a class="q-prev" href="index.html">Zpět do klubu</a></div>`);
+    return;
+  }
+  const answers = (data && data.odpovedi) || {};
+  const all = blocks.flatMap((b) => b.questions);
+  const answered = all.filter((q) => (answers[q.id] || []).length).length;
 
   if (!answered) {
     render(`
@@ -42,7 +48,7 @@
   }
 
   let updated = '';
-  if (data && data.updated) {
+  if (data.updated) {
     const d = new Date(data.updated);
     if (!isNaN(d)) updated = d.toLocaleDateString('cs-CZ', { day: 'numeric', month: 'long', year: 'numeric' });
   }
@@ -74,4 +80,5 @@
       <a class="q-prev" href="index.html">Zpět do klubu</a>
       <a class="cta q-next" href="dotaznik.html">Upravit odpovědi ${arrow}</a>
     </div>`);
+  })();
 })();

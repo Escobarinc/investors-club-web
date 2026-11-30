@@ -1,7 +1,7 @@
 /* Select Club — Investiční profil (dotazník pro členy).
    Zadání: „Investiční profily obou investorských klubů“, varianta 01 Investiční klub od 1 mil. Kč.
    Pravidla: jedna odpověď (01–03, 06–08, 10–11), 1–3 odpovědi (04, 05, 09), libovolně mnoho (12–15).
-   Odpovědi se zatím ukládají jen v prohlížeči (napojení na CRM je samostatný krok). */
+   Odeslané odpovědi se ukládají do CRM (club-auth.js); rozpracované jen jako koncept v prohlížeči. */
 (() => {
   'use strict';
 
@@ -10,12 +10,12 @@
 
   const blocks = window.IC_PROFILE.blocks;
 
+  const Auth = window.ClubAuth;
   let answers = {};
-  try { answers = JSON.parse(localStorage.getItem(STORE) || '{}').answers || {}; } catch (e) { answers = {}; }
+  let draft = null;
+  try { draft = JSON.parse(localStorage.getItem(STORE) || 'null'); } catch (e) { draft = null; }
+  // Koncept rozpracovaných odpovědí (jen v tomto prohlížeči, po odeslání do CRM se smaže)
   const save = (done) => { try { localStorage.setItem(STORE, JSON.stringify({ answers, done: !!done, updated: new Date().toISOString() })); } catch (e) { /* storage blocked */ } };
-
-  let isMember = false;
-  try { isMember = localStorage.getItem('ic-member') === '1'; } catch (e) { isMember = false; }
 
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const arrow = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg>';
@@ -36,7 +36,7 @@
       <p class="q-eyebrow">Investiční klub od 1 mil. Kč</p>
       <h1 class="q-title">Dotazník je určen členům klubu.</h1>
       <p class="q-text">Pro vyplnění investičního profilu se nejprve přihlaste do klubu.</p>
-      <div class="q-nav"><a class="cta q-next" href="index.html">Přejít na přihlášení ${arrow}</a></div>`);
+      <div class="q-nav"><a class="cta q-next" href="index.html#login">Přejít na přihlášení ${arrow}</a></div>`);
   }
 
   const allQuestions = blocks.flatMap((b) => b.questions);
@@ -82,6 +82,7 @@
         <div class="q-nav">
           <button type="submit" class="cta q-next">Dokončit investiční profil ${arrow}</button>
         </div>
+        <p class="k-status q-submit-status" role="status" aria-live="polite"></p>
       </form>`);
     countDone();
   }
@@ -122,7 +123,7 @@
     countDone();
   });
 
-  card.addEventListener('submit', (e) => {
+  card.addEventListener('submit', async (e) => {
     const form = e.target.closest('.q-form');
     if (!form) return;
     e.preventDefault();
@@ -135,13 +136,34 @@
       if (!ok && !firstMissing) firstMissing = fs;
     });
     if (firstMissing) { firstMissing.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
-    save(true);
-    renderDone();
+    const btn = form.querySelector('button[type=submit]');
+    const st = form.querySelector('.q-submit-status');
+    btn.disabled = true; st.textContent = 'Ukládám…';
+    try {
+      await Auth.saveProfile(answers);
+      if (!Auth.isDemo()) { try { localStorage.removeItem(STORE); } catch (err) { /* storage blocked */ } }
+      renderDone();
+    } catch (err) {
+      btn.disabled = false;
+      st.textContent = err.status === 401
+        ? 'Přihlášení vypršelo. Přihlaste se prosím znovu – vaše odpovědi zůstanou uložené v tomto prohlížeči.'
+        : 'Profil se nepodařilo uložit. Zkuste to prosím znovu nebo napište na ' + Auth.config.EMAIL + '. Odpovědi zůstávají vyplněné.';
+    }
   });
 
   card.addEventListener('click', (e) => {
     if (e.target.closest('[data-edit]')) { e.preventDefault(); renderForm(); }
   });
 
-  if (isMember) renderForm(); else renderLocked();
+  // Start: jen pro přihlášené; odpovědi z CRM, případně novější rozpracovaný koncept z prohlížeče
+  (async () => {
+    let m = null;
+    try { m = await Auth.me(); } catch (e) { m = null; }
+    if (!m) { renderLocked(); return; }
+    let server = { odpovedi: {}, updated: null };
+    try { server = await Auth.getProfile(); } catch (e) { /* profil nejde načíst – začneme konceptem */ }
+    const draftNewer = draft && !draft.done && draft.answers && (!server.updated || new Date(draft.updated) > new Date(server.updated));
+    answers = draftNewer ? draft.answers : (Object.keys(server.odpovedi || {}).length ? server.odpovedi : ((draft && draft.answers) || {}));
+    renderForm();
+  })();
 })();

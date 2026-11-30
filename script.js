@@ -33,8 +33,8 @@
   let cardTrigger = null;
 
   // ---- Členská sekce: po přihlášení se odemkne menu a sekce #klub ----
-  // Přihlášení je zatím ukázkové (bez napojení na účty) – přijme jakékoli vyplněné údaje.
-  const MEMBER_KEY = 'ic-member';
+  // Přihlášení řeší club-auth.js (CRM přes /crm-api/…, nebo ukázkový režim).
+  const Auth = window.ClubAuth;
   const members = $('#klub');
   const loginBtn = $('.login-btn');
   const loginLabel = loginBtn.querySelector('span');
@@ -44,7 +44,6 @@
     members.hidden = !on;
     loginBtn.dataset.open = on ? 'logout' : 'login';
     loginLabel.textContent = on ? 'Odhlásit' : 'Login';
-    try { on ? localStorage.setItem(MEMBER_KEY, '1') : localStorage.removeItem(MEMBER_KEY); } catch (e) { /* storage blocked */ }
     if (on && scroll) window.scrollTo({ top: 0, behavior: 'smooth' });
     if (on && window.__icRevealCheck) setTimeout(window.__icRevealCheck, 50);
     if (!on) window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -65,14 +64,15 @@
     how: `
       <h2 id="dialog-title">Jak to funguje</h2>
       <ul class="facts"><li>Vyplníte žádost o přístup.</li><li>Každou žádost individuálně posuzujeme.</li><li>Po schválení získáte přihlášení do klubu.</li></ul>`,
-    login: `
+    login: () => `
       <h2 id="dialog-title">Přihlášení členů</h2>
       <form id="login-form" class="form-grid" novalidate>
         <div class="field"><label for="login-email">E-mail</label><input id="login-email" name="email" type="email" autocomplete="username" maxlength="254" required></div>
         <div class="field"><label for="login-password">Heslo</label><input id="login-password" name="password" type="password" autocomplete="current-password" maxlength="200" required></div>
         <button type="submit" class="cta dialog-submit">Přihlásit se</button>
         <p class="login-status" id="login-status" role="status" aria-live="polite"></p>
-        <p class="login-demo">Ukázkový režim – přihlášení zatím není napojené na členské účty.</p>
+        <p class="login-forgot"><a href="zapomenute-heslo.html">Zapomenuté heslo?</a></p>
+        ${Auth.isDemo() ? '<p class="login-demo">Ukázkový režim – přihlášení zatím není napojené na členské účty.</p>' : ''}
       </form>
       <p class="login-hint">Ještě nejste členem? <button type="button" class="link-btn" data-open-card>Požádat o přístup</button></p>`
   };
@@ -192,15 +192,24 @@
   });
 
   // ---- Login (přihlášení členů zatím není spuštěné) ----
-  content.addEventListener('submit', (e) => {
+  content.addEventListener('submit', async (e) => {
     if (e.target.id !== 'login-form') return;
     e.preventDefault();
     const st = $('#login-status');
     const email = $('#login-email'), pass = $('#login-password');
     if (!email.value.trim() || !pass.value) { st.textContent = 'Vyplňte e-mail a heslo.'; (email.value.trim() ? pass : email).focus(); return; }
-    st.textContent = '';
-    closeDialog();
-    setMember(true, true);
+    const btn = e.target.querySelector('button[type=submit]');
+    btn.disabled = true; st.textContent = 'Přihlašuji…';
+    try {
+      await Auth.login(email.value.trim(), pass.value);
+      st.textContent = '';
+      closeDialog();
+      setMember(true, true);
+    } catch (err) {
+      btn.disabled = false;
+      st.textContent = err.message;
+      pass.value = ''; pass.focus();
+    }
   });
 
   // Telefon: jen číslice, max. 9
@@ -219,7 +228,11 @@
     const scrollBtn = e.target.closest('[data-scroll]');
     if (scrollBtn) { e.preventDefault(); closeMenu(); closeDialog(); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
     const trigger = e.target.closest('[data-open]');
-    if (trigger && trigger.dataset.open === 'logout') { e.preventDefault(); setMember(false); return; }
+    if (trigger && trigger.dataset.open === 'logout') {
+      e.preventDefault();
+      Auth.logout().catch(() => { /* odhlášení na serveru se nepovedlo – lokálně odhlásíme stejně */ }).finally(() => setMember(false));
+      return;
+    }
     if (trigger) { e.preventDefault(); openDialog(trigger.dataset.open); return; }
     if (e.target.closest('[data-dismiss]')) { closeDialog(); return; }
     if (!menu.contains(e.target) && !menuToggle.contains(e.target)) closeMenu();
@@ -243,7 +256,7 @@
     document.body.classList.toggle('sheet-open', !card.hidden && isSheet());
   });
 
-  try { if (localStorage.getItem(MEMBER_KEY) === '1') setMember(true, false); } catch (e) { /* storage blocked */ }
+  Auth.me().then((m) => { if (m) setMember(true, false); }).catch(() => { /* CRM nedostupné – zůstává nepřihlášený stav */ });
 
   // Animace: bloky klubu se objeví při scrollování
   if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
