@@ -75,6 +75,7 @@
         show(head('Registrace dokončena', 'Jste členem Select Clubu.', 'Vaše heslo je nastavené a jste přihlášeni. Doporučujeme začít vyplněním investičního profilu.') +
           `<div class="q-nav"><a class="q-prev" href="index.html">Vstoupit do klubu</a><a class="cta q-next" href="dotaznik.html">Vyplnit investiční profil ${arrow}</a></div>`);
       } catch (err) {
+        if (err.status === 404 || err.status === 410) { linkBroken(err.message); return; }
         busy(form, false, err.message);
       }
     });

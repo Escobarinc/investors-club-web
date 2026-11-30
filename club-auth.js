@@ -29,7 +29,8 @@
   async function api(method, path, body) {
     const headers = { Accept: 'application/json' };
     if (body !== undefined) headers['Content-Type'] = 'application/json';
-    if (method !== 'GET') { headers['X-CSRF-Token'] = csrf; headers['X-Requested-With'] = 'fetch'; }
+    // Před přihlášením CRM přijme jakoukoli neprázdnou hodnotu, po přihlášení musí jít o csrf z login/register/me.
+    if (method !== 'GET') headers['X-CSRF-Token'] = csrf || '1';
     let res;
     try {
       res = await fetch(CONFIG.BASE + path, {
@@ -70,7 +71,6 @@
 
     async login(email, heslo) {
       if (CONFIG.MODE === 'demo') { demoSet(true); mePromise = null; return Auth.me(); }
-      await Auth.ensureCsrf();
       const r = await api('POST', '/login', { email, heslo });
       mePromise = Promise.resolve(r && r.email ? r : null);
       return mePromise.then((m) => m || Auth.me(true));
@@ -81,21 +81,20 @@
       try { await api('POST', '/logout', {}); } finally { mePromise = Promise.resolve(null); csrf = ''; }
     },
 
-    /** Načte CSRF token (z /me), pokud ho ještě nemáme – před prvním POST na stránce. */
+    /** U přihlášeného načte CSRF token z /me, pokud ho stránka ještě nemá (před prvním POST). */
     async ensureCsrf() {
       if (csrf || CONFIG.MODE === 'demo') return;
-      try { await api('GET', '/me'); } catch (e) { /* 401 je v pořádku, token může přijít i tak */ }
+      try { await Auth.me(); } catch (e) { /* nepřihlášen – postačí '1' */ }
     },
 
     invite: (t) => api('GET', '/invite?t=' + encodeURIComponent(t)),
     async register(t, heslo, souhlas) {
-      await Auth.ensureCsrf();
       const r = await api('POST', '/register', { t, heslo, souhlas_podminky: !!souhlas });
       mePromise = null;
       return r;
     },
-    async forgot(email) { await Auth.ensureCsrf(); return api('POST', '/password/forgot', { email }); },
-    async reset(t, heslo) { await Auth.ensureCsrf(); return api('POST', '/password/reset', { t, heslo }); },
+    forgot: (email) => api('POST', '/password/forgot', { email }),
+    async reset(t, heslo) { const r = await api('POST', '/password/reset', { t, heslo }); mePromise = Promise.resolve(null); csrf = ''; return r; },
     async change(stare, nove) { await Auth.ensureCsrf(); return api('POST', '/password/change', { stare, nove }); },
 
     /** Investiční profil: {odpovedi: {q01: [...]}, updated: ISO|null} */
