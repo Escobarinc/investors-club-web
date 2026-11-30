@@ -1,17 +1,22 @@
-/* Select Club — hlavička na podstránkách: menu pro členy, Login / Odhlásit, mobilní menu. */
+/* Select Club — hlavička na podstránkách: menu pro členy, Login / Odhlásit, mobilní menu. Vyžaduje club-auth.js. */
 (() => {
   'use strict';
-  let member = false;
-  try { member = localStorage.getItem('ic-member') === '1'; } catch (e) { /* storage blocked */ }
-  document.body.classList.toggle('access-locked', !member);
-  document.body.classList.toggle('is-member', member);
-
+  // Stav přihlášení z club-auth.js (CRM / ukázkový režim). Do odpovědi je menu skryté.
   const btn = document.getElementById('sub-login');
-  if (btn && member) {
-    btn.querySelector('span').textContent = 'Odhlásit';
-    btn.setAttribute('href', 'index.html');
-    btn.addEventListener('click', () => { try { localStorage.removeItem('ic-member'); } catch (e) { /* storage blocked */ } });
-  }
+  const apply = (member) => {
+    document.body.classList.toggle('access-locked', !member);
+    document.body.classList.toggle('is-member', member);
+    if (!btn) return;
+    btn.querySelector('span').textContent = member ? 'Odhlásit' : 'Login';
+    btn.setAttribute('href', member ? 'index.html' : 'index.html#login');
+    btn.dataset.logout = member ? '1' : '';
+  };
+  if (btn) btn.addEventListener('click', (e) => {
+    if (btn.dataset.logout !== '1') return;
+    e.preventDefault();
+    window.ClubAuth.logout().catch(() => {}).finally(() => { location.href = 'index.html'; });
+  });
+  window.ClubAuth.me().then((m) => apply(!!m)).catch(() => apply(false));
 
   const toggle = document.getElementById('menu-toggle');
   const menu = document.getElementById('main-nav');
