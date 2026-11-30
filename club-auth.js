@@ -3,7 +3,7 @@
      selectclub.cz/crm-api/*  →  clarix-crm.onrender.com/api/*  (pravidlo Rewrite na Renderu),
    takže cookie s přihlášením je „vlastní“ (HttpOnly, nepřečte ji žádný skript) a funguje i v Safari/iPhonu.
    Režim 'demo': dosavadní ukázkové přihlášení v prohlížeči (localStorage), dokud CRM neběží.
-   Přepnutí = změna MODE níže (pro lokální test lze přebít localStorage 'club-auth-mode'). */
+   Přepnutí = změna MODE níže. */
 (() => {
   'use strict';
 
@@ -13,7 +13,6 @@
     BASE: '/crm-api/club/select-club',
     EMAIL: 'info@selectclub.cz'
   };
-  try { const m = localStorage.getItem('club-auth-mode'); if (m === 'crm' || m === 'demo') CONFIG.MODE = m; } catch (e) { /* storage blocked */ }
 
   const DEMO_KEY = 'ic-member';
   const PROFILE_KEY = 'ic-investicni-profil';
