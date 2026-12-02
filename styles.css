@@ -914,3 +914,7 @@ html[data-pismo] .access-card h2, html[data-pismo] .dialog-panel h2, html[data-p
 /* Přihlášení: odkaz Zapomenuté heslo */
 .login-forgot { margin: 4px 0 0; font-size: 13px; }
 .login-forgot a { color: #dfe5ec; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Titulka: druhý odstavec pod popisem */
+html .hero .hero-description:has(+ .hero-description-2) { margin-bottom: 14px !important; }
+html .hero .hero-description-2 { margin-top: 0 !important; }
