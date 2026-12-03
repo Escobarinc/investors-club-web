@@ -947,3 +947,20 @@ html[data-pismo] .hero h1 { letter-spacing: -0.015em; word-spacing: .06em; }
 #access-body, #access-form, #access-form .a-field { min-width: 0; max-width: 100%; box-sizing: border-box; }
 .a-field select#access-capital { width: 0; }
 @media (max-width: 430px) { .a-field select#access-capital { font-size: 2.7vw; letter-spacing: -.01em; padding-right: 18px; } }
+
+/* Patička v2: menu nahoře, linka, pod ní provozovatel a věta těsně pod sebou */
+html body .site-footer .f-bottom { display: block; padding-top: 30px; padding-bottom: 54px; text-align: left; }
+html body .site-footer .f-legal { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 12px 36px; margin: 0; padding: 0 0 22px; border-bottom: 1px solid rgba(205,214,226,.14); }
+html body .site-footer .f-legal a, html body .site-footer .f-legal button { margin: 0; padding: 0; font-size: 12.5px; line-height: 1.4; color: #e6eaf0; text-decoration: none; transition: color .2s; }
+html body .site-footer .f-legal a:hover, html body .site-footer .f-legal button:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+html body .site-footer .f-info { padding-top: 18px; }
+html body .site-footer .f-copy { margin: 0; font-size: 11.5px; line-height: 1.6; color: #b9c0c9; }
+html body .site-footer .f-note { margin: 2px 0 0; font-size: 11.5px; line-height: 1.6; color: #8f96a0; }
+@media (max-width: 700px) {
+  html body .site-footer .f-bottom { padding-top: 26px; }
+  html body .site-footer .f-legal { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 20px; padding-bottom: 20px; }
+  html body .site-footer .f-legal button { text-align: left; }
+  html body .site-footer .f-info { padding-top: 16px; }
+  html body .site-footer .f-note { margin-top: 6px; }
+}
+html body .site-footer .f-bottom { padding-bottom: 42px; }
