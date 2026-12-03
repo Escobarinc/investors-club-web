@@ -140,8 +140,7 @@
   const rules = {
     'access-name': (v) => (v.length < 3 || v.split(/\s+/).length < 2) ? 'Zadejte jméno i příjmení.' : '',
     'access-phone': (v) => /^\d{9}$/.test(v.replace(/\s/g, '')) ? '' : 'Zadejte 9 číslic telefonního čísla.',
-    'access-email': (v) => emailOk(v) ? '' : EMAIL_MSG,
-    'access-capital': (v) => v ? '' : 'Vyberte orientační výši plánované investice.'
+    'access-email': (v) => emailOk(v) ? '' : EMAIL_MSG
   };
   function check(el) {
     const msg = rules[el.id] ? rules[el.id](el.value.trim(), el) : '';
@@ -158,7 +157,7 @@
 
   accessForm.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const fields = ['access-name', 'access-phone', 'access-email', 'access-capital'].map((id) => $('#' + id));
+    const fields = ['access-name', 'access-phone', 'access-email'].map((id) => $('#' + id));
     const ok = fields.map(check).every(Boolean);
     if (!ok) { const bad = accessForm.querySelector('[aria-invalid="true"]'); if (bad) bad.focus(); return; }
     const btn = accessForm.querySelector('.a-submit');
@@ -171,7 +170,6 @@
         phone: $('#access-prefix').value + ' ' + $('#access-phone').value.replace(/\D/g, ''),
         email: $('#access-email').value.trim(),
         capital: $('#access-capital').value,
-        consent: $('#access-consent').checked,
         hp: accessForm.company_website.value
       });
       cardBody.innerHTML = `

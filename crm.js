@@ -23,7 +23,7 @@
       name: data.name, email: data.email, phone: data.phone,
       ...(data.consent !== undefined ? { consent: data.consent } : {}),
       formular: data.formular || CRM.formName,
-      message: data.message || ('Orientační výše plánované investice: ' + data.capital),
+      message: data.message || ('Orientační výše plánované investice: ' + (data.capital || 'neuvedeno')),
       company_website: data.hp,
       u: utm(), p: location.pathname, h: location.host,
       lp: location.pathname, rf: document.referrer || '',

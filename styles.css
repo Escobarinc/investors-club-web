@@ -941,3 +941,9 @@ html[data-pismo] .hero h1 { letter-spacing: -0.015em; word-spacing: .06em; }
 .dialog-back:hover { background: rgba(205,214,226,.1); }
 .dialog-buttons .dialog-action { flex: 1 1 200px; width: auto; }
 .f-bottom .f-note { flex: 1 0 100%; width: 100%; margin: 8px 0 0; font-size: 10px; line-height: 1.5; color: #a7adb6; }
+.a-consent.a-info { margin-bottom: 0; cursor: default; }
+.a-field select#access-capital:has(option[value=""]:checked) { color: #a99f95; }
+@media (max-width: 430px) { .a-field select#access-capital { font-size: 11.2px; text-overflow: ellipsis; } }
+#access-body, #access-form, #access-form .a-field { min-width: 0; max-width: 100%; box-sizing: border-box; }
+.a-field select#access-capital { width: 0; }
+@media (max-width: 430px) { .a-field select#access-capital { font-size: 2.7vw; letter-spacing: -.01em; padding-right: 18px; } }
