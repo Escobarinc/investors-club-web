@@ -59,7 +59,7 @@
           <div class="k-field"><label for="reg-email">E-mail (přihlašovací jméno)</label><input id="reg-email" type="email" autocomplete="username" value="${esc(inv.email || '')}" readonly></div>
         </div>
         ${pwFields('Heslo', 'Heslo znovu')}
-        <label class="k-check"><input type="checkbox" id="reg-consent"><span>Souhlasím s <a class="link-inline" href="podminky-clenstvi.html" target="_blank" rel="noopener">Podmínkami členství</a> a beru na vědomí <a class="link-inline" href="zasady-ochrany-osobnich-udaju.html" target="_blank" rel="noopener">Zásady ochrany osobních údajů</a>.</span></label>
+        <label class="k-check"><input type="checkbox" id="reg-consent"><span>Souhlasím s <a class="link-inline" href="podminky-pouzivani-a-clenstvi.html" target="_blank" rel="noopener">Podmínkami používání a členství</a> a beru na vědomí <a class="link-inline" href="zasady-ochrany-osobnich-udaju.html" target="_blank" rel="noopener">Zásady ochrany osobních údajů</a>.</span></label>
         <small class="k-check-err" data-error-for="reg-consent" aria-live="polite"></small>
         <div class="q-nav"><button type="submit" class="cta q-next">Dokončit registraci ${arrow}</button></div>
         ${status}
@@ -67,7 +67,7 @@
     const form = card.querySelector('#reg-form');
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const bad = checkPw(form) || setErr(form, 'reg-consent', form.querySelector('#reg-consent').checked ? '' : 'Pro dokončení registrace je potřeba souhlas s Podmínkami členství.');
+      const bad = checkPw(form) || setErr(form, 'reg-consent', form.querySelector('#reg-consent').checked ? '' : 'Pro dokončení registrace je potřeba souhlas s Podmínkami používání a členství.');
       if (bad) { bad.focus(); return; }
       busy(form, true, 'Ukládám…');
       try {

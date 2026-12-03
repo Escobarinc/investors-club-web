@@ -183,3 +183,8 @@ a.login-btn { text-decoration: none; }
 .legal .legal-eff { margin-top: 28px; color: #9aa1aa; font-size: 13px; }
 .legal-form { padding: 16px 20px; border: 1px dashed rgba(205,214,226,.4); border-radius: 10px; background: rgba(255,255,255,.02); }
 .legal-form p { margin-bottom: 10px; }
+
+/* Odstoupení od smlouvy, kontaktní údaje */
+.w-box { margin-top: 20px; font-size: 14px; line-height: 1.7; color: #e3e7ec; overflow-wrap: anywhere; }
+.k-operator { line-height: 1.75; }
+.k-field input[type="date"] { color-scheme: dark; }

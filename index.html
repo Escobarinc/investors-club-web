@@ -12,11 +12,11 @@
   <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
   <link rel="apple-touch-icon" href="assets/favicon-180.png">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="styles.css?v=70">
-  <script src="crm.js?v=4" defer></script>
+  <link rel="stylesheet" href="styles.css?v=77">
+  <script src="crm.js?v=5" defer></script>
   <script src="cookies.js?v=3" defer></script>
   <script src="club-auth.js?v=2" defer></script>
-  <script src="script.js?v=68" defer></script>
+  <script src="script.js?v=69" defer></script>
 </head>
 <body class="access-locked">
   <a class="skip-link" href="#hero">Přejít k obsahu</a>
@@ -48,12 +48,12 @@
       <main>
         <section id="hero" class="hero" aria-labelledby="hero-title">
           <div class="hero-inner">
-            <p class="eyebrow">Vybrané investiční příležitosti od&nbsp;1&nbsp;mil.&nbsp;Kč</p>
-            <h1 id="hero-title">Vybrané projekty.<br><span class="h1-accent">Nové investiční možnosti.</span></h1>
-            <p class="hero-description">Získejte přístup k vybraným investičním projektům s různými výnosy, podmínkami a formami zajištění. Objevujte nové příležitosti a vybírejte si podle vlastních investičních cílů.</p>
-            <p class="hero-description hero-description-2">Členství v&nbsp;Select Club Vám otevírá možnost přímého kontaktu se společnostmi z&nbsp;oblasti investic a&nbsp;developmentu. Propojení zajišťujeme individuálně, na základě Vašeho zájmu.</p>
+            <p class="eyebrow">Privátní klub pro investory od&nbsp;1&nbsp;mil.&nbsp;Kč</p>
+            <h1 id="hero-title">Privátní klub.<br><span class="h1-accent">Přímé propojení.</span></h1>
+            <p class="hero-description">Select Club propojuje členy se společnostmi působícími v&nbsp;oblasti investic a&nbsp;developmentu.</p>
+            <p class="hero-description hero-description-2">Členství v&nbsp;klubu Vám otevírá cestu k&nbsp;přímému <span style="white-space:nowrap">jednání s&nbsp;vlastníky</span> projektů.</p>
             <button type="button" class="cta cta-hero" data-open-card>
-              <span>Požádat o přístup k projektům</span>
+              <span>Požádat o členství</span>
               <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7" /></svg>
             </button>
             <p class="access-note">Přístup do klubu podléhá individuálnímu schválení.</p>
@@ -76,8 +76,7 @@
             <small class="a-error" data-error-for="access-email" aria-live="polite"></small>
             <label class="a-field a-select"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="9" cy="6" rx="6" ry="2.5"/><path d="M3 6v5c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5V6M3 11v5c0 1.4 2.7 2.5 6 2.5 1 0 2-.1 2.8-.3"/><ellipse cx="17" cy="15" rx="4.5" ry="2"/><path d="M12.5 15v3.5c0 1.1 2 2 4.5 2s4.5-.9 4.5-2V15"/></svg><select id="access-capital" name="capital" aria-label="Orientační výše plánované investice" required><option value="">Orientační výše plánované investice</option><option value="1–3 mil. Kč">1–3 mil. Kč</option><option value="3–5 mil. Kč">3–5 mil. Kč</option><option value="5–10 mil. Kč">5–10 mil. Kč</option><option value="Více než 10 mil. Kč">Více než 10 mil. Kč</option></select></label>
             <small class="a-error" data-error-for="access-capital" aria-live="polite"></small>
-            <label class="a-consent"><input id="access-consent" name="consent" type="checkbox" required><span>Souhlasím se zpracováním osobních údajů za účelem vyřízení žádosti.</span></label>
-            <small class="a-error" data-error-for="access-consent" aria-live="polite"></small>
+            <label class="a-consent"><input id="access-consent" name="consent" type="checkbox"><span>Odesláním žádosti berete na vědomí, že Vás budeme kontaktovat za účelem posouzení vstupu do klubu. Zpracování údajů se řídí <a href="zasady-ochrany-osobnich-udaju.html" target="_blank" rel="noopener">Zásadami ochrany osobních údajů</a>. (nepovinné)</span></label>
             <input class="hp" type="text" name="company_website" tabindex="-1" autocomplete="off" aria-hidden="true">
             <button type="submit" class="a-submit"><span>Odeslat žádost</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button>
             <p class="a-status" id="access-status" role="status" aria-live="polite"></p>
@@ -188,7 +187,7 @@
     <footer class="site-footer f-footer">
       <div class="f-bottom">
         <span>© 2026 Select Club · Provozovatel 9394 Group s.r.o., Československé armády 1328/9, 742 21 Kopřivnice · IČO 299 89 019</span>
-        <nav class="f-legal" aria-label="Právní informace"><a href="zasady-ochrany-osobnich-udaju.html">Ochrana osobních údajů</a><a href="zasady-cookies.html">Zásady cookies</a><a href="podminky-pouzivani.html">Podmínky používání</a><a href="podminky-clenstvi.html">Podmínky členství</a><button type="button" data-open-cookies>Nastavení cookies</button><a href="kontakt.html">Kontakt</a></nav>
+        <nav class="f-legal" aria-label="Právní informace"><a href="podminky-pouzivani-a-clenstvi.html">Podmínky používání a členství</a><a href="zasady-ochrany-osobnich-udaju.html">Zásady ochrany osobních údajů</a><a href="zasady-cookies.html">Zásady používání cookies</a><button type="button" data-open-cookies>Nastavení cookies</button><a href="odstoupeni-od-smlouvy.html">Odstoupit od smlouvy</a><a href="kontakt.html">Kontakt</a></nav>
       </div>
     </footer>
   </div>

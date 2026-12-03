@@ -31,7 +31,7 @@
       dv: innerWidth < 768 ? 'm' : innerWidth < 1100 ? 't' : 'd'
     };
     // Když běží měřicí kód, pošle se lead přes něj – CRM ho pak spáruje s návštěvou na webu.
-    if (window.clarixTrack && window.clarixTrack.lead) {
+    if (!data.direct && window.clarixTrack && window.clarixTrack.lead) {
       const r = await window.clarixTrack.lead({ name: body.name, email: body.email, phone: body.phone, consent: body.consent,
         formular: body.formular, message: body.message, company_website: body.company_website });
       if (r && r.error) throw new Error(r.error);
