@@ -14,6 +14,7 @@
     EMAIL: 'info@selectclub.cz'
   };
 
+  const TERMS_VERSION = '2.1'; // verze Podmínek používání a členství – při změně podmínek zvýšit
   const DEMO_KEY = 'ic-member';
   const PROFILE_KEY = 'ic-investicni-profil';
   let csrf = '';
@@ -88,7 +89,7 @@
 
     invite: (t) => api('GET', '/invite?t=' + encodeURIComponent(t)),
     async register(t, heslo, souhlas) {
-      const r = await api('POST', '/register', { t, heslo, souhlas_podminky: !!souhlas });
+      const r = await api('POST', '/register', { t, heslo, souhlas_podminky: !!souhlas, podminky_verze: TERMS_VERSION });
       mePromise = null;
       return r;
     },
