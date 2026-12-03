@@ -53,14 +53,12 @@
   const dialogs = {
     about: `
       <h2 id="dialog-title">O klubu</h2>
-      <p>Select Club nabízí přístup k vybraným investičním projektům od 1 mil. Kč. Přístup do klubu podléhá individuálnímu schválení.</p>
-      <ul class="facts"><li>Vybrané projekty</li><li>Investiční příležitosti</li><li>Detailní podklady</li><li>Schvalovaný přístup</li></ul>`,
+      <p>Select Club propojuje členy se společnostmi působícími v oblasti investic a developmentu. Členství podléhá individuálnímu schválení.</p>
+      <ul class="facts"><li>Přímé kontakty</li><li>Investice a development</li><li>Individuální přístup</li><li>Schvalované členství</li></ul>`,
     projects: `
-      <h2 id="dialog-title">Vybrané projekty</h2>
-      <p>Projekty Vám představíme osobně v návaznosti na vaše preference uvedené v investičním profilu.</p>
-      <p>Automatickou provázanost připravujeme v nejbližší době – poté se Vám zde automaticky budou zobrazovat nové příležitosti spolu s notifikací na Váš e-mail.</p>
-      <p>Na řešení intenzivně pracujeme – děkujeme za pochopení.</p>
-      <button type="button" class="cta dialog-action" data-scroll="klub">Zpět</button>`,
+      <h2 id="dialog-title">Přímé kontakty</h2>
+      <p>Máte zájem o přímý kontakt? Napište nám, jaká oblast Vás zajímá. Ozveme se Vám a probereme další postup.</p>
+      <div class="dialog-buttons"><a class="cta dialog-action" href="kontakt.html">Požádat o kontakt</a><button type="button" class="dialog-back" data-scroll="klub">Zpět</button></div>`,
     how: `
       <h2 id="dialog-title">Jak to funguje</h2>
       <ul class="facts"><li>Vyplníte žádost o přístup.</li><li>Každou žádost individuálně posuzujeme.</li><li>Po schválení získáte přihlášení do klubu.</li></ul>`,
