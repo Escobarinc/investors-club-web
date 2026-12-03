@@ -8,11 +8,11 @@
  const INVENTAR={
   nezbytne:[
    ['select-cookies','9394 Group s.r.o.','Uložení nastavení soukromí, zvolených kategorií, verze a času rozhodnutí.','12 měsíců platnosti volby; lokální úložiště prohlížeče.'],
-   ['sc_member','9394 Group s.r.o. (CLARIX CRM)','Přihlášení člena do členské zóny (zabezpečená cookie HttpOnly).','30 dní nebo do odhlášení.'],
+   ['sc_member','9394 Group s.r.o. (vlastní CRM systém provozovatele)','Přihlášení člena do členské zóny (zabezpečená cookie HttpOnly).','30 dní nebo do odhlášení.'],
    ['ic-investicni-profil','9394 Group s.r.o.','Rozpracovaný koncept odpovědí z investičního dotazníku (po odeslání se smaže) v prohlížeči člena.','Do smazání; lokální úložiště prohlížeče.']
   ],
   analyticke:[
-   ['clx_v, clx_ft','CLARIX CRM (9394 Group s.r.o.)','Měření návštěvnosti webu a přiřazení poptávky k návštěvě.','clx_v do smazání; clx_ft po dobu relace.'],
+   ['clx_v, clx_ft','Vlastní CRM systém provozovatele (9394 Group s.r.o.)','Měření návštěvnosti webu a přiřazení poptávky k návštěvě.','clx_v do smazání; clx_ft po dobu relace.'],
    ['_ga','Google Analytics','Rozlišení uživatelů webu.','2 roky'],
    ['_ga_*','Google Analytics','Uchování stavu návštěvy a relace uživatele.','2 roky']
   ],
