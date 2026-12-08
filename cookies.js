@@ -3,7 +3,7 @@
    Pravidla: nepovinné technologie až po souhlasu; analytické a marketingové zvlášť; záznam verze, kategorií a času;
    po odvolání smazat vlastní nepovinné identifikátory. Odmítnutí nijak neomezuje formuláře. */
 (()=>{
- const KEY='select-cookies',VERZE='2026-11-24',PLATNOST=365*864e5;
+ const KEY='select-cookies',VERZE='2026-12-08',PLATNOST=365*864e5;
  /* Inventář technologií – vyplňovat jen skutečně nasazené (název, poskytovatel, účel, doba platnosti). */
  const INVENTAR={
   nezbytne:[
@@ -17,8 +17,8 @@
    ['_ga_*','Google Analytics','Uchování stavu návštěvy a relace uživatele.','2 roky']
   ],
   marketingove:[
-   ['_fbp','Meta','Identifikace prohlížeče pro reklamní měření a optimalizaci reklamy.','90 dní'],
-   ['_fbc','Meta','Přiřazení návštěvy nebo konverze ke kliknutí na reklamu.','90 dní']
+   ['_fbp','Meta Platforms Ireland Ltd. (Meta Pixel)','Měření účinnosti reklam: identifikace prohlížeče pro reklamní měření a optimalizaci reklamy.','90 dní'],
+   ['_fbc','Meta Platforms Ireland Ltd. (Meta Pixel)','Měření účinnosti reklam: přiřazení návštěvy nebo konverze ke kliknutí na reklamu (jen při příchodu z reklamy).','90 dní']
   ]
  };
  const read=()=>{try{const c=JSON.parse(localStorage.getItem(KEY)||'null');if(!c||c.verze!==VERZE||Date.now()-Date.parse(c.cas)>PLATNOST)return null;return c}catch(e){return null}};

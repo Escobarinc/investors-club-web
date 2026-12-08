@@ -164,14 +164,17 @@
     btn.disabled = true;
     statusEl.textContent = 'Odesílám…';
     statusEl.className = 'a-status';
+    const eventId = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2);
     try {
       await sendLead({
         name: $('#access-name').value.trim(),
         phone: $('#access-prefix').value + ' ' + $('#access-phone').value.replace(/\D/g, ''),
         email: $('#access-email').value.trim(),
         capital: $('#access-capital').value,
-        hp: accessForm.company_website.value
+        hp: accessForm.company_website.value,
+        eventId
       });
+      if (window.selectPixelLead) window.selectPixelLead(eventId);
       cardBody.innerHTML = `
         <h2 id="access-title">Děkujeme za Vaši žádost.</h2>
         <p class="a-thanks">Nejpozději do dvou pracovních dnů se s Vámi telefonicky spojíme, společně ji projdeme a následně rozhodneme o schválení Vašeho vstupu do Select Clubu.</p>

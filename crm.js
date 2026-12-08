@@ -25,6 +25,7 @@
       formular: data.formular || CRM.formName,
       message: data.message || ('Orientační výše plánované investice: ' + (data.capital || 'neuvedeno')),
       company_website: data.hp,
+      ...(data.eventId ? { meta_event_id: data.eventId } : {}),
       u: utm(), p: location.pathname, h: location.host,
       lp: location.pathname, rf: document.referrer || '',
       gc: q.get('gclid') || '', fc: q.get('fbclid') || '',
@@ -33,7 +34,8 @@
     // Když běží měřicí kód, pošle se lead přes něj – CRM ho pak spáruje s návštěvou na webu.
     if (!data.direct && window.clarixTrack && window.clarixTrack.lead) {
       const r = await window.clarixTrack.lead({ name: body.name, email: body.email, phone: body.phone, consent: body.consent,
-        formular: body.formular, message: body.message, company_website: body.company_website });
+        formular: body.formular, message: body.message, company_website: body.company_website,
+        ...(body.meta_event_id ? { meta_event_id: body.meta_event_id } : {}) });
       if (r && r.error) throw new Error(r.error);
       return;
     }
