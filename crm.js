@@ -18,6 +18,16 @@
   CRM.sendLead = async function sendLead(data) {
     if (!CRM.siteKey) throw new Error('not-configured');
     const q = new URLSearchParams(location.search);
+    // Souhlas s marketingovými cookies (cookies.js). Meta údaje (_fbp, _fbc, eventID) jen při souhlasu;
+    // u odstoupení od smlouvy (direct) se Meta údaje neposílají nikdy.
+    const souhlas = !!(window.selectConsent && window.selectConsent.marketingove);
+    const cookie = (n) => { const m = document.cookie.match(new RegExp('(?:^|; )' + n + '=([^;]*)')); return m ? decodeURIComponent(m[1]) : ''; };
+    const meta = {};
+    if (souhlas && !data.direct) {
+      if (cookie('_fbp')) meta.fbp = cookie('_fbp');
+      if (cookie('_fbc')) meta.fbc = cookie('_fbc');
+      if (data.eventId) meta.meta_event_id = data.eventId;
+    }
     const body = {
       k: CRM.siteKey,
       name: data.name, email: data.email, phone: data.phone,
@@ -25,7 +35,8 @@
       formular: data.formular || CRM.formName,
       message: data.message || ('Orientační výše plánované investice: ' + (data.capital || 'neuvedeno')),
       company_website: data.hp,
-      ...(data.eventId ? { meta_event_id: data.eventId } : {}),
+      souhlas_marketing: souhlas,
+      ...meta,
       u: utm(), p: location.pathname, h: location.host,
       lp: location.pathname, rf: document.referrer || '',
       gc: q.get('gclid') || '', fc: q.get('fbclid') || '',
@@ -35,7 +46,7 @@
     if (!data.direct && window.clarixTrack && window.clarixTrack.lead) {
       const r = await window.clarixTrack.lead({ name: body.name, email: body.email, phone: body.phone, consent: body.consent,
         formular: body.formular, message: body.message, company_website: body.company_website,
-        ...(body.meta_event_id ? { meta_event_id: body.meta_event_id } : {}) });
+        souhlas_marketing: souhlas, ...meta });
       if (r && r.error) throw new Error(r.error);
       return;
     }
