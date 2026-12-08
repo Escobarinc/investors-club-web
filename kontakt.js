@@ -24,7 +24,7 @@
     <p class="q-eyebrow">Select Club</p>
     <h1 class="q-title">Kontakt</h1>
     <p class="q-text k-operator"><strong>9394 Group s.r.o.</strong><br>Československé armády 1328/9, 742 21 Kopřivnice<br>IČO 299 89 019<br>E-mail: <a class="link-inline" href="mailto:info@selectclub.cz">info@selectclub.cz</a></p>
-    <p class="q-text">Napište nám zprávu a zvolte, kdy se vám máme ozvat.</p>
+    <p class="q-text">Napište nám zprávu. Můžete uvést, kdy se Vám hodí telefonát.</p>
     <form id="contact-form" class="k-form" novalidate>
       <div class="k-field"><label for="contact-name">Jméno a příjmení *</label><input id="contact-name" name="name" type="text" autocomplete="name" maxlength="120" required><small data-error-for="contact-name" aria-live="polite"></small></div>
       <div class="k-row">
@@ -92,7 +92,7 @@
       card.innerHTML = `
         <p class="q-eyebrow">Select Club</p>
         <h1 class="q-title">Děkujeme za zprávu</h1>
-        <p class="q-text">Ozveme se vám ${day || time ? 'v termínu: <strong>' + pref + '</strong>' : 'co nejdříve'}.</p>
+        <p class="q-text">Děkujeme, Vaši zprávu jsme přijali.</p>
         <div class="q-nav"><a class="cta q-next" href="index.html">Zpět na web ${arrow}</a></div>`;
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch (err) {

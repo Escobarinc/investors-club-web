@@ -57,7 +57,7 @@
       <ul class="facts"><li>Přímé kontakty</li><li>Investice a development</li><li>Individuální přístup</li><li>Schvalované členství</li></ul>`,
     projects: `
       <h2 id="dialog-title">Přímé kontakty</h2>
-      <p>Máte zájem o přímý kontakt? Napište nám, jaká oblast Vás zajímá. Ozveme se Vám a probereme další postup.</p>
+      <p>Máte zájem o přímý kontakt? Napište nám, jaká oblast Vás zajímá.</p>
       <div class="dialog-buttons"><a class="cta dialog-action" href="kontakt.html">Požádat o kontakt</a><button type="button" class="dialog-back" data-scroll="klub">Zpět</button></div>`,
     how: `
       <h2 id="dialog-title">Jak to funguje</h2>
@@ -177,7 +177,7 @@
       if (window.selectPixelLead) window.selectPixelLead(eventId);
       cardBody.innerHTML = `
         <h2 id="access-title">Děkujeme za Vaši žádost.</h2>
-        <p class="a-thanks">Nejpozději do dvou pracovních dnů se s Vámi telefonicky spojíme, společně ji projdeme a následně rozhodneme o schválení Vašeho vstupu do Select Clubu.</p>
+        <p class="a-thanks">Děkujeme, máme Vaši žádost o členství. Odeslání Vás k ničemu nezavazuje.</p>
         <button type="button" class="a-submit a-done" data-close-card>Zavřít</button>`;
       cardBody.querySelector('.a-done').focus();
     } catch (err) {
