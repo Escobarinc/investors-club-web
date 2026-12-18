@@ -34,8 +34,8 @@
   function renderLocked() {
     show(`
       <p class="q-eyebrow">Investiční klub od 1 mil. Kč</p>
-      <h1 class="q-title">Dotazník je určen členům klubu.</h1>
-      <p class="q-text">Pro vyplnění investičního profilu se nejprve přihlaste do klubu.</p>
+      <h1 class="q-title">Investiční preference jsou určeny členům klubu.</h1>
+      <p class="q-text">Pro zadání investičních preferencí se nejprve přihlaste do klubu.</p>
       <div class="q-nav"><a class="cta q-next" href="index.html#login">Přejít na přihlášení ${arrow}</a></div>`);
   }
 
@@ -69,10 +69,10 @@
   // Vše na jedné stránce: úvod, 15 otázek, odeslání.
   function renderForm() {
     show(`
-      <p class="q-eyebrow">Váš investiční profil</p>
+      <p class="q-eyebrow">Vaše investiční preference</p>
       <h1 class="q-title">Příležitosti, které odpovídají <span class="q-accent">vašim představám.</span></h1>
-      <p class="q-text">Každý investor má odlišné cíle, zkušenosti a požadavky na využití svého kapitálu. Proto nechceme všem členům představovat stejné investiční nabídky.</p>
-      <p class="q-text">Prostřednictvím krátkého investičního profilu nám pomůžete lépe porozumět vašim preferencím, požadovanému horizontu, očekávanému výnosu i přístupu k riziku.</p>
+      <p class="q-text">Každý investor má odlišné cíle, zkušenosti a požadavky na využití svého kapitálu.</p>
+      <p class="q-text">Prostřednictvím vašich preferencí nám pomůžete lépe porozumět vašim preferencím, požadovanému horizontu, očekávanému výnosu i přístupu k riziku.</p>
       <p class="q-text">Na základě těchto informací budeme moci cíleněji představovat investiční projekty a jejich podmínky, které odpovídají vašim deklarovaným zájmům.</p>
       <p class="q-motto">Váš kapitál. Vaše preference. Váš výběr.</p>
       <p class="q-small">Vyplnění probíhá jednoduše, výběrem odpovědí. Své preference můžete v budoucnu kdykoli aktualizovat.</p>
@@ -80,7 +80,7 @@
       <form class="q-form" novalidate>
         ${allQuestions.map(questionHtml).join('')}
         <div class="q-nav">
-          <button type="submit" class="cta q-next">Dokončit investiční profil ${arrow}</button>
+          <button type="submit" class="cta q-next">Uložit preference ${arrow}</button>
         </div>
         <p class="k-status q-submit-status" role="status" aria-live="polite"></p>
       </form>`);
@@ -90,8 +90,8 @@
   function renderDone() {
     show(`
       <div class="q-done-icon">${check}</div>
-      <p class="q-eyebrow">Investiční profil dokončen</p>
-      <h1 class="q-title">Váš investiční profil je připraven.</h1>
+      <p class="q-eyebrow">Investiční preference uloženy</p>
+      <h1 class="q-title">Vaše investiční preference jsou uloženy.</h1>
       <p class="q-text">Děkujeme za vyplnění. Vaše odpovědi nám pomohou lépe porozumět vašim preferencím a zaměřit následné představení investičních projektů na relevantní oblasti.</p>
       <p class="q-small">Konkrétní nabídky a jejich podmínky budou posuzovány samostatně.</p>
       <div class="q-nav">

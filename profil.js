@@ -20,7 +20,7 @@
     render(`
       <p class="q-eyebrow">Investiční klub od 1 mil. Kč</p>
       <h1 class="q-title">Profil je dostupný členům klubu.</h1>
-      <p class="q-text">Pro zobrazení investičního profilu se nejprve přihlaste do klubu.</p>
+      <p class="q-text">Pro zobrazení investičních preferencí se nejprve přihlaste do klubu.</p>
       <div class="q-nav"><a class="cta q-next" href="index.html#login">Přejít na přihlášení ${arrow}</a></div>`);
     return;
   }
@@ -28,7 +28,7 @@
   let data = null;
   try { data = await Auth.getProfile(); } catch (e) {
     render(`
-      <p class="q-eyebrow">Můj investiční profil</p>
+      <p class="q-eyebrow">Moje investiční preference</p>
       <h1 class="q-title">Profil se nepodařilo načíst.</h1>
       <p class="q-text">Zkuste to prosím za chvíli znovu nebo napište na ${esc(Auth.config.EMAIL)}.</p>
       <div class="q-nav"><a class="q-prev" href="index.html">Zpět do klubu</a></div>`);
@@ -40,10 +40,10 @@
 
   if (!answered) {
     render(`
-      <p class="q-eyebrow">Můj investiční profil</p>
+      <p class="q-eyebrow">Moje investiční preference</p>
       <h1 class="q-title">Profil zatím není vyplněný.</h1>
-      <p class="q-text">Vyplňte krátký investiční dotazník. Pomůže nám představovat vám projekty, které odpovídají vašim cílům a preferencím.</p>
-      <div class="q-nav"><a class="cta q-next" href="dotaznik.html">Vyplnit investiční profil ${arrow}</a></div>`);
+      <p class="q-text">Doplňte své investiční preference. Pomůže nám představovat vám projekty, které odpovídají vašim cílům a preferencím.</p>
+      <div class="q-nav"><a class="cta q-next" href="dotaznik.html">Doplnit své preference ${arrow}</a></div>`);
     return;
   }
 
@@ -69,7 +69,7 @@
     </section>`).join('');
 
   render(`
-    <p class="q-eyebrow">Můj investiční profil</p>
+    <p class="q-eyebrow">Moje investiční preference</p>
     <h1 class="q-title">Přehled vašich odpovědí</h1>
     <div class="p-meta">
       <span>Zodpovězeno ${answered} z ${all.length}</span>

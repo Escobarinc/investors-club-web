@@ -72,8 +72,8 @@
       busy(form, true, 'Ukládám…');
       try {
         await Auth.register(t, form.pw1.value, true);
-        show(head('Registrace dokončena', 'Jste členem Select Clubu.', 'Vaše heslo je nastavené a jste přihlášeni. Doporučujeme začít vyplněním investičního profilu.') +
-          `<div class="q-nav"><a class="q-prev" href="index.html">Vstoupit do klubu</a><a class="cta q-next" href="dotaznik.html">Vyplnit investiční profil ${arrow}</a></div>`);
+        show(head('Registrace dokončena', 'Jste členem Select Clubu.', 'Vaše heslo je nastavené a jste přihlášeni. Doporučujeme začít doplněním svých investičních preferencí.') +
+          `<div class="q-nav"><a class="q-prev" href="index.html">Vstoupit do klubu</a><a class="cta q-next" href="dotaznik.html">Doplnit své preference ${arrow}</a></div>`);
       } catch (err) {
         if (err.status === 404 || err.status === 410) { linkBroken(err.message); return; }
         busy(form, false, err.message);
@@ -144,7 +144,7 @@
       <dl class="p-list u-list">
         <div class="p-row"><dt>Jméno</dt><dd>${esc(me.jmeno || '')}</dd></div>
         <div class="p-row"><dt>E-mail (přihlašovací jméno)</dt><dd>${esc(me.email || '')}</dd></div>
-        <div class="p-row"><dt>Investiční profil</dt><dd><a class="link-inline" href="profil.html">Zobrazit</a> · <a class="link-inline" href="dotaznik.html">Upravit</a></dd></div>
+        <div class="p-row"><dt>Investiční preference</dt><dd><a class="link-inline" href="profil.html">Zobrazit</a> · <a class="link-inline" href="dotaznik.html">Upravit</a></dd></div>
       </dl>
       <p class="q-small">Změnu jména nebo e-mailu vyřídíme na <a class="link-inline" href="mailto:${MAIL}">${MAIL}</a>.</p>
       <form class="k-form" id="pw-form" novalidate>
