@@ -188,3 +188,9 @@ a.login-btn { text-decoration: none; }
 .w-box { margin-top: 20px; font-size: 14px; line-height: 1.7; color: #e3e7ec; overflow-wrap: anywhere; }
 .k-operator { line-height: 1.75; }
 .k-field input[type="date"] { color-scheme: dark; }
+
+/* Investiční preference: dobrovolnost a souhlas */
+.q-note { margin: 18px 0 0; padding: 14px 16px; border-left: 2px solid rgba(205,214,226,.45); border-radius: 0 10px 10px 0; background: rgba(255,255,255,.035); color: #d6dbe2; font-size: 14px; line-height: 1.6; }
+.q-consent { margin-top: 26px; font-size: 13.5px; }
+.q-consent-err { margin: 8px 0 0; }
+.q-consent-err:empty { display: none; }

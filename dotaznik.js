@@ -76,9 +76,12 @@
       <p class="q-text">Na základě těchto informací budeme moci cíleněji představovat investiční projekty a jejich podmínky, které odpovídají vašim deklarovaným zájmům.</p>
       <p class="q-motto">Váš kapitál. Vaše preference. Váš výběr.</p>
       <p class="q-small">Vyplnění probíhá jednoduše, výběrem odpovědí. Své preference můžete v budoucnu kdykoli aktualizovat.</p>
+      <p class="q-note">Vyplnění přehledu je zcela dobrovolné. Své preference si můžete zaznamenat pro vlastní přehled a pro lepší porozumění Vašim zájmům při využívání klubových služeb. Vyplnění není podmínkou členství a nezavazuje Vás k žádné investici.</p>
       <div class="q-progress q-sticky"><span class="q-count"></span><span class="q-bar"><span></span></span></div>
       <form class="q-form" novalidate>
         ${allQuestions.map(questionHtml).join('')}
+        <label class="k-check q-consent"><input type="checkbox" id="q-souhlas"><span>Souhlasím se zpracováním svých dobrovolně uvedených investičních preferencí za účelem jejich evidence a využití v rámci klubových služeb v souladu se <a class="link-inline" href="zasady-ochrany-osobnich-udaju.html" target="_blank" rel="noopener">Zásadami ochrany osobních údajů</a>. Souhlas mohu kdykoliv odvolat bez vlivu na své členství.</span></label>
+        <p class="q-error q-consent-err" role="alert"></p>
         <div class="q-nav">
           <button type="submit" class="cta q-next">Uložit preference ${arrow}</button>
         </div>
@@ -103,6 +106,7 @@
   // Výběr odpovědí: limit u „max“, vylučující volba u „multi“.
   card.addEventListener('change', (e) => {
     const input = e.target;
+    if (input.id === 'q-souhlas') { const er = card.querySelector('.q-consent-err'); if (er && input.checked) er.textContent = ''; return; }
     if (!input.matches('.q-opt input')) return;
     const fs = input.closest('.q-question');
     const q = blocks.flatMap((b) => b.questions).find((x) => x.id === fs.dataset.q);
@@ -136,6 +140,10 @@
       if (!ok && !firstMissing) firstMissing = fs;
     });
     if (firstMissing) { firstMissing.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+    const souhlas = form.querySelector('#q-souhlas');
+    const souhlasErr = form.querySelector('.q-consent-err');
+    if (!souhlas.checked) { souhlasErr.textContent = 'Pro uložení preferencí je potřeba souhlas se zpracováním.'; souhlas.focus(); souhlas.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+    souhlasErr.textContent = '';
     const btn = form.querySelector('button[type=submit]');
     const st = form.querySelector('.q-submit-status');
     btn.disabled = true; st.textContent = 'Ukládám…';
